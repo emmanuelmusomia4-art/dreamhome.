@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamhome</title>
+    <link rel="stylesheet" href="immobilier.css">
+</head>
+<body>
+    <div id="bloc1">
+        <div class="container">
+            <div class="header">
+                <div class="logo">Dreamhome</div>
+                <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Ouvrir le menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="main-navigation" aria-label="Navigation principale">
+                    <ul>
+                        <li><a href="#bloc1">Accueil</a></li>
+                        <li><a href="#bloc5">À propos</a></li>
+                        <li><a href="#bloc4">Nos services</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="bloc1-texte">
+            <h1>Trouvez la maison de <span>vos rêves</span></h1>
+            </div>
+            <div class="bloc1-texte2">
+            <p>Achetez, vendez ou louez facilement<br>avec Dreamhome, votre partenaire immobilier<br>de confiance.</p>
+            </div>
+            <a href="#bloc4" class="voir">Voir les biens</a>
+        </div>
+        
+    </div>
+    <div id="bloc2">
+        <form class="barre-recherche" action="#" method="get">
+            <div class="champ">
+                <label for="lieu">Lieu</label>
+                <input type="text" id="lieu" name="lieu" placeholder="Ex. : Kinshasa">
+            </div>
+                 <div class="champ">
+                    <label for="type">Type</label>
+                    <select id="type" name="type">
+                        <option value="maison">Maison</option>
+                        <option value="appartement">Appartement</option>
+                        <option value="terrain">Terrain</option>
+                    </select>
+                 </div>
+                 <div class="champ">
+                         <label for="prix_max">Prix maximum</label>
+                         <input id="prix_max" name="prix_max" type="number" placeholder="Ex. : 100 000">
+                    </div>
+                      <button type="submit" class="btn-rechercher">Rechercher</button>
+        </form>
+    </div>
+     <div id="bloc4">
+        <div class="container">
+        <h2>Nos biens en vedette</h2>
+        <div class="service">
+        <p>Découvrez notre sélection de biens immobiliers.</p>
+        </div>
+            <div class="slide active">
+        <div class="card">
+            <img src="image/197077.jpg" alt="Maison contemporaine à louer">
+            <a href="formulaire de location.html?bien=197077" class="vendre">À louer</a>
+       </div>
+       <div class="card">
+            <img src="image/197088.jpg" alt="Maison contemporaine à louer">
+            <a href="formulaire de location.html?bien=197088" class="vendre">À louer</a>
+       </div>
+
+       <div class="card">
+            <img src="image/197082.jpg" alt="Maison contemporaine à louer">
+           <a href="formulaire de location.html?bien=197082" class="vendre">À louer</a>
+        </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <img src="image/197094.jpg" alt="Maison contemporaine à louer">
+                <a href="formulaire de location.html?bien=197094" class="vendre">À louer</a>
+            </div>
+            <div class="card">
+                <img src="image/197421.jpg" alt="Maison contemporaine à vendre">
+                <a href="formulaire de vente.html?bien=197421" class="vendre">À vendre</a>
+            </div>
+            <div class="card">
+                <img src="image/197101.jpg" alt="Maison contemporaine à vendre">
+                <a href="formulaire de vente.html?bien=197101" class="vendre">À vendre</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <img src="image/197082.jpg" alt="Maison contemporaine à vendre">
+                <a href="formulaire de vente.html?bien=197082" class="vendre">À vendre</a>
+            </div>
+            <div class="card">
+                <img src="image/197101.jpg" alt="Maison contemporaine à vendre">
+                <a href="formulaire de vente.html?bien=197101" class="vendre">À vendre</a>
+            </div>
+            <div class="card">
+                <img src="image/197101.jpg" alt="Maison contemporaine à vendre">
+                <a href="formulaire de vente.html?bien=197101" class="vendre">À vendre</a>
+            </div>
+        </div>
+      </div>
+      <div class="dots" aria-label="Pagination des biens">
+        <button type="button" class="dot active" data-slide="0" aria-label="Page 1"></button>
+        <button type="button" class="dot" data-slide="1" aria-label="Page 2"></button>
+        <button type="button" class="dot" data-slide="2" aria-label="Page 3"></button>
+      </div>
+     </div>
+    <script>
+  const slides = document.querySelectorAll("#bloc4 .slide");
+  const dots = document.querySelectorAll("#bloc4 .dot");
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const index = Number(dot.dataset.slide);
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+      dots.forEach((button, i) => button.classList.toggle("active", i === index));
+    });
+  });
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mainNavigation = document.querySelector("#main-navigation");
+
+  const closeMenu = () => {
+    mainNavigation.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+  };
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    mainNavigation.classList.toggle("is-open", !isOpen);
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+  });
+
+  mainNavigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+</script>
+<div id="bloc5">
+    <div class="container">
+        <div class="bloc5-grid">
+             <div class="bloc5-media">
+            <img src="image/197101.jpg" alt="Maison contemporaine">
+            </div>
+            <div class="bloc5-texte">
+            <h2>La méthode la plus simple pour trouver votre maison</h2>
+            <p>Trouver la maison de vos rêves n’a jamais été aussi facile. Avec Dreamhome, découvrez une large sélection de maisons, d’appartements et de terrains adaptés à vos besoins et à votre budget.<br>Que vous souhaitiez acheter, vendre ou louer un bien immobilier, notre équipe vous accompagne à chaque étape pour vous garantir une expérience simple, rapide et sécurisée.</p>
+            </div>
+       
+        </div>
+    </div>
+</div>
+</body>
+</html>
